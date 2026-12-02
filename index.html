@@ -13,11 +13,10 @@
     <meta property="og:description" content="Sous 3 500 utilisateurs, TerritoIA est gratuit. Au-dessus, 7 000 € HT par an, quelle que soit la taille. Installé sur le serveur de la collectivité." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://territoia.fr/" />
-    <meta property="og:image" content="https://territoia.fr/media/mairie-facade-jour.jpg" />
+    <meta property="og:image" content="https://territoia.fr/media/hero-mairie.png" />
     <meta property="og:locale" content="fr_FR" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/source-sans-3-latin-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="media/hero-mairie.png" />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
     {
@@ -70,7 +69,7 @@
     }
     </script>
   </head>
-  <body class="home">
+  <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="nav">
       <a class="brand" href="index.html"><img src="favicon.svg" alt="" /> TerritoIA</a>
@@ -101,110 +100,79 @@
           </dl>
           <div class="actions">
             <a class="btn" href="mailto:contact@legalbotik.fr?subject=Installation%20TerritoIA" style="color:#fff !important;background:#b42318 !important;border-color:#b42318 !important;opacity:1 !important;-webkit-text-fill-color:#fff !important;">Nous écrire</a>
-            <a class="quiet" href="#installation">Voir l’installation</a>
+            <a class="quiet" href="ia-pour-mairie.html">Page IA pour mairie</a>
           </div>
         </div>
-
-        <div class="window" data-product aria-label="Fenêtre du produit : récap, recherche et base">
-          <div class="window-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <strong>TerritoIA</strong>
-            <span>Adresse interne</span>
+        <figure class="stage">
+          <img class="stage-photo" src="media/hero-mairie.png" alt="Illustration d’une façade de mairie au petit matin, place vide, lumière rasante." />
+          <div class="app" data-parallax aria-label="Fenêtre du produit : recherche et récap du matin">
+            <div class="app-bar"><span>TerritoIA</span><span>Adresse interne</span></div>
+            <div class="app-search">
+              <p class="app-k">Recherche</p>
+              <p class="typed" data-type>Délai pour transmettre un acte au contrôle de légalité</p>
+              <p class="hint">Web et base, dans la même question.</p>
+            </div>
+            <div class="app-block">
+              <p class="app-k">Récap du matin</p>
+              <ol>
+                <li class="line"><b>Actualité</b><span>collectivité</span></li>
+                <li class="line"><b>Base</b><span>pièces indexées</span></li>
+                <li class="line"><b>Intranet</b><span>notes publiées</span></li>
+              </ol>
+            </div>
           </div>
-          <div class="tabs" role="tablist" aria-label="Écrans du produit">
-            <button type="button" role="tab" id="tab-recap" aria-controls="panel-recap" aria-selected="true" data-tab>Récap du matin</button>
-            <button type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1" data-tab>Recherche</button>
-            <button type="button" role="tab" id="tab-base" aria-controls="panel-base" aria-selected="false" tabindex="-1" data-tab>Base</button>
-          </div>
-          <div class="meter" aria-hidden="true"><span></span></div>
-          <div class="panel" id="panel-recap" role="tabpanel" aria-labelledby="tab-recap" data-panel>
-            <p class="panel-k">Déjà composé à l’ouverture</p>
-            <ol class="rows">
-              <li><b>Actualité</b><span>Textes et territoire de la collectivité</span></li>
-              <li><b>Base</b><span>Socle de l’éditeur et pièces déposées</span></li>
-              <li><b>Intranet</b><span>Notes publiées pour les agents</span></li>
-            </ol>
-            <p class="hint">L’agent n’ouvre pas un outil par sujet.</p>
-          </div>
-          <div class="panel" id="panel-search" role="tabpanel" aria-labelledby="tab-search" data-panel hidden>
-            <p class="panel-k">Web et base, dans la même question</p>
-            <p class="query">Délai pour transmettre un acte au contrôle de légalité</p>
-            <ol class="rows">
-              <li><b>Base</b><span>La réponse cite une pièce. L’agent l’ouvre.</span></li>
-              <li><b>Web</b><span>À côté, sans remplacer notes, règlements ni actes.</span></li>
-            </ol>
-            <p class="hint">L’agent relit avant d’agir.</p>
-          </div>
-          <div class="panel" id="panel-base" role="tabpanel" aria-labelledby="tab-base" data-panel hidden>
-            <p class="panel-k">Socle enrichi par l’éditeur</p>
-            <ol class="rows">
-              <li><b>Métiers</b><span>Droit territorial, RH, urbanisme, marchés, finances</span></li>
-              <li><b>Mairie</b><span>Pièces déposées par la collectivité</span></li>
-              <li><b>Import</b><span>Actes d’autres communes, si la mairie les importe</span></li>
-            </ol>
-            <p class="hint">Le stock local n’est pas livré prérempli.</p>
-          </div>
-          <p class="window-note">Exemple d’interface. Ce n’est pas l’écran d’une commune cliente.</p>
-        </div>
-      </section>
-
-      <section class="section wrap-wide install" id="installation">
-        <div>
-          <p class="eyebrow">Côté DSI</p>
-          <h2>Une VM Linux, un script, une clé API.</h2>
-          <p class="sub">Docker et Docker Compose doivent déjà être sur la machine. Le script ne les installe pas&nbsp;: il s’arrête s’ils manquent. Il charge l’image livrée et démarre l’application. Le port par défaut est 3000, puis l’adresse interne de la mairie.</p>
-          <ol class="steps">
-            <li>
-              <span>01</span>
-              <div>
-                <h3>La VM</h3>
-                <p>Le serveur de la collectivité. L’application n’est pas un logiciel à poser sur chaque poste.</p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <h3>Le script</h3>
-                <p>Il démarre TerritoIA avec Docker Compose, si Docker est déjà là.</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <h3>La clé</h3>
-                <p>Une clé, dans les réglages, pas une par agent. Mistral est possible pour le RGPD&nbsp;: Europe, contrat de la mairie. Le logiciel n’est pas limité à Mistral&nbsp;: Claude, ChatGPT, ou Ollama. Ce site ne dit pas que ChatGPT est hébergé en Europe.</p>
-              </div>
-            </li>
-            <li>
-              <span>04</span>
-              <div>
-                <h3>Ollama, en option</h3>
-                <p>Une seconde VM peut porter les modèles locaux. Le téléchargement prend plusieurs minutes. Les questions restent sur cette VM.</p>
-              </div>
-            </li>
-          </ol>
-          <aside class="quota">
-            <h3>Anti-abus, chaque jour</h3>
-            <ul>
-              <li>Le quota du fournisseur est réparti automatiquement.</li>
-              <li>Un plafond journalier est calculé pour chaque agent.</li>
-              <li>Il suit le quota réel, pour qu’un agent ne brûle pas celui de la collectivité.</li>
-            </ul>
-          </aside>
-        </div>
-        <figure class="photo">
-          <img src="media/salle-machines-blanche.jpg" alt="Allées de baies blanches dans une salle machines claire, lumière uniforme, sans personne." width="1600" height="2000" />
-          <figcaption>Salle machines. Photo d’illustration, pas un site client.</figcaption>
         </figure>
       </section>
 
-      <section class="section wrap-wide place">
-        <figure class="photo wide">
-          <img src="media/mairie-facade-jour.jpg" alt="Façade d’une mairie française en journée, volets clairs, drapeau, grille ouverte sur une place vide." width="1800" height="1207" />
-          <figcaption>Une mairie, en journée. Photo d’illustration.</figcaption>
-        </figure>
-        <div class="place-copy">
-          <p class="eyebrow">Où vont les données</p>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Base de connaissance</span><span>Recherche web et base</span><span>Actualité de la collectivité</span><span>Intranet des agents</span><span>Récap du matin</span>
+          <span>Base de connaissance</span><span>Recherche web et base</span><span>Actualité de la collectivité</span><span>Intranet des agents</span><span>Récap du matin</span>
+        </div>
+      </div>
+
+      <section class="section wrap" id="installation">
+        <p class="eyebrow">Côté DSI</p>
+        <h2>Une VM, un script, une clé.</h2>
+        <p class="sub">Docker et Docker Compose doivent déjà être sur la machine. Le script ne les installe pas&nbsp;: il s’arrête s’ils manquent.</p>
+        <img class="install-photo reveal" src="media/serveurs.png" alt="Illustration d’une baie dans le local technique d’une collectivité, voyants verts et ambre." />
+        <div class="steps">
+          <article class="step reveal">
+            <span class="num">01</span>
+            <h3>Une VM Linux</h3>
+            <p>C’est le serveur de la collectivité. L’application n’est pas un logiciel à poser sur chaque poste.</p>
+          </article>
+          <article class="step reveal d1">
+            <span class="num">02</span>
+            <h3>Le script</h3>
+            <p>Il charge l’image Docker livrée et démarre l’application avec Docker Compose. Le port par défaut est 3000, puis l’adresse interne de la mairie.</p>
+          </article>
+          <article class="step reveal d2">
+            <span class="num">03</span>
+            <h3>La clé API</h3>
+            <p>Une clé, dans les réglages, pas une par agent. Mistral est possible pour le RGPD&nbsp;: Europe, contrat de la mairie. Le logiciel n’est pas limité à Mistral&nbsp;: Claude, ChatGPT, ou une seconde VM Ollama. ChatGPT n’est pas présenté comme hébergé en Europe.</p>
+          </article>
+          <article class="step reveal d3">
+            <span class="num">04</span>
+            <h3>Ollama, en option</h3>
+            <p>Une seconde VM peut porter les modèles locaux. Le script peut installer Ollama sous Linux et télécharger les modèles&nbsp;: comptez plusieurs minutes. Les questions restent sur cette VM.</p>
+          </article>
+        </div>
+        <aside class="quota reveal">
+          <h3>Anti-abus, chaque jour</h3>
+          <ul>
+            <li>Le quota du fournisseur est réparti automatiquement.</li>
+            <li>Un plafond journalier est calculé pour chaque agent.</li>
+            <li>Il suit le quota réel, pour qu’un agent ne brûle pas celui de la collectivité.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="statement">
+        <img src="media/archives.png" alt="Illustration d’une salle d’archives municipales, rayonnages de dossiers, un rai de lumière." />
+        <div class="veil"></div>
+        <div class="wrap">
+          <p class="eyebrow" style="color:#d7efe4">Où vont les données</p>
           <h2>Le dossier reste à la mairie.</h2>
           <p>STELLARMEET fournit le logiciel et ne conserve ni les conversations ni les fichiers. Ils restent sur le serveur de la collectivité. Support, mises à jour et maintenance sont inclus.</p>
         </div>
@@ -213,68 +181,116 @@
       <section class="section wrap-wide" id="produit">
         <p class="eyebrow">Ce que les agents ouvrent</p>
         <h2>La base, le web, le matin.</h2>
-        <div class="pairs">
-          <article class="pair">
-            <figure class="photo">
-              <img src="media/archives-tiroirs.jpg" alt="Tiroir ouvert d’un meuble d’archives, fiches papier rangées, lumière douce." width="1600" height="1065" />
-            </figure>
-            <div>
+        <div class="chapters">
+          <article class="chapter reveal">
+            <img src="media/archives.png" alt="Rayonnages colorés d’une base documentaire de mairie, sans visages." />
+            <div class="chapter-copy">
               <p class="k">Base de connaissance</p>
               <h3>L’éditeur enrichit le socle.</h3>
               <p>Droit territorial, RH, urbanisme, marchés, finances. La mairie y dépose ses propres pièces. Les actes d’autres communes s’ajoutent par import&nbsp;: le stock local n’est pas livré prérempli.</p>
             </div>
           </article>
-          <article class="pair">
-            <figure class="photo">
-              <img src="media/bureau-fenetre.jpg" alt="Bureau en bois près d’une fenêtre, cahiers, feuilles et ordinateur portable, lumière du jour." width="1120" height="760" />
-            </figure>
-            <div>
+          <article class="chapter reveal">
+            <img src="media/recherche.png" alt="Table de travail avec un plan schématique, des onglets de couleur et un stylo. Aucun texte lisible." />
+            <div class="chapter-copy">
               <p class="k">Moteur de recherche</p>
               <h3>Le web et la base, ensemble.</h3>
               <p>Une question interroge le web et la base en même temps. La recherche web ne remplace pas les notes, les règlements ni les actes indexés. L’agent relit avant d’agir.</p>
             </div>
           </article>
-          <article class="pair">
-            <figure class="photo">
-              <img src="media/mains-relecture.jpg" alt="Mains qui annotent une feuille au stylo, sans visage visible." width="1600" height="1068" />
-            </figure>
-            <div>
+          <article class="chapter reveal">
+            <img src="media/publication.png" alt="Panneau d’affichage interne avec des cartes vierges et une fenêtre sur une place." />
+            <div class="chapter-copy">
               <p class="k">Actualité et intranet</p>
               <h3>Un fil pour la collectivité, une page pour les agents.</h3>
               <p>L’actualité est rangée pour une mairie&nbsp;: État, droit, finances locales, RH, urbanisme, marchés, environnement, numérique, territoire. L’intranet de publication est inclus. La communication y publie règlements, notes et accueil des agents. Un article publié entre dans la base et peut être cité.</p>
             </div>
           </article>
+          <article class="chapter reveal">
+            <img src="media/poster-matin.png" alt="Bureau de mairie au matin, dossiers, tasse et ordinateur éteint, lumière qui traverse la pièce." />
+            <div class="chapter-copy">
+              <p class="k">Récap du matin</p>
+              <h3>Déjà composé à l’ouverture.</h3>
+              <p>L’écran d’accueil s’appuie sur l’actualité de la collectivité, les pièces de la base de connaissance et les articles publiés sur l’intranet. L’agent n’ouvre pas un outil par sujet.</p>
+            </div>
+          </article>
         </div>
-        <article class="recap-note">
-          <p class="k">Récap du matin</p>
-          <h3>Déjà composé à l’ouverture.</h3>
-          <p>L’écran d’accueil s’appuie sur l’actualité de la collectivité, les pièces de la base de connaissance et les articles publiés sur l’intranet.</p>
-        </article>
       </section>
 
-      <section class="section wrap" id="modeles">
+      <section class="film" id="matin">
+        <div class="wrap-wide">
+          <p class="eyebrow" style="color:#9dcebc">Chaque matin</p>
+          <h2>Le récap tient dans une fenêtre.</h2>
+          <p class="sub">Trois sources, une adresse interne. La fenêtre bouge avec la page&nbsp;; la séquence montre le bureau avant que les agents n’arrivent.</p>
+          <div class="film-grid">
+            <div class="film-frame">
+              <video
+                class="loop"
+                muted
+                autoplay
+                loop
+                playsinline
+                poster="media/poster-matin.png"
+                width="1280"
+                height="720"
+              >
+                <source src="media/matin-mairie.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="ui-film" data-parallax>
+              <div class="ui-top"><span>Récap du matin</span><span>Agents</span></div>
+              <div class="ui-search">
+                <p class="k">Recherche</p>
+                <strong>Délai de transmission au contrôle de légalité</strong>
+                <p class="hint">La réponse cite la base. L’agent ouvre la pièce.</p>
+              </div>
+              <div class="ui-rows">
+                <div class="ui-row"><span class="dot">1</span><span>Actualité du territoire et des textes qui le concernent.</span></div>
+                <div class="ui-row"><span class="dot">2</span><span>Base&nbsp;: métiers tenus par l’éditeur, pièces déposées par la mairie.</span></div>
+                <div class="ui-row"><span class="dot">3</span><span>Intranet&nbsp;: ce que la communication a publié pour les agents.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="donnees">
         <p class="eyebrow">Modèles</p>
         <h2>La clé est celle de la mairie.</h2>
         <p class="sub">Mistral peut être choisi pour le RGPD, avec un hébergement en Europe et le contrat de la collectivité. Le logiciel accepte aussi Claude, ChatGPT, ou un modèle local sur une seconde VM Ollama. Ce site ne dit pas que ChatGPT est hébergé en Europe.</p>
-        <ul class="models" aria-label="Modèles possibles">
-          <li>Mistral</li>
-          <li>Claude</li>
-          <li>ChatGPT</li>
-          <li>Ollama</li>
-        </ul>
-        <p class="note">L’usage d’une API est facturé par le fournisseur, sur le compte de la mairie. Sur une VM Ollama, le texte reste en local. Le détail est dans la <a href="confidentialite.html">politique de confidentialité</a> et le <a href="dpa.html">DPA</a>.</p>
+        <div class="models" aria-label="Modèles possibles">
+          <span>Mistral</span>
+          <span>Claude</span>
+          <span>ChatGPT</span>
+          <span>Ollama</span>
+        </div>
+        <p class="note">L’usage d’une API est facturé par le fournisseur, sur le compte de la mairie. Sur une VM Ollama, le texte reste en local.</p>
+        <div class="path">
+          <article class="reveal">
+            <strong>Le poste</strong>
+            <p>L’agent pose sa question dans le navigateur, sur l’adresse interne.</p>
+          </article>
+          <article class="reveal d1">
+            <strong>Le serveur</strong>
+            <p>Comptes, conversations, base de connaissance et intranet restent dans le volume Docker de la DSI.</p>
+          </article>
+          <article class="reveal d2">
+            <strong>Le modèle</strong>
+            <p>STELLARMEET ne conserve pas ces échanges. Le détail est dans la <a href="confidentialite.html">politique de confidentialité</a> et le <a href="dpa.html">DPA</a>.</p>
+          </article>
+        </div>
       </section>
 
       <section class="section wrap" id="licence">
         <p class="eyebrow">Licence</p>
         <h2>Un prix. Toute la taille.</h2>
         <div class="offer">
-          <article>
+          <article class="panel free reveal">
             <p class="k">Sous 3&nbsp;500 utilisateurs</p>
             <p class="price">0&nbsp;€</p>
             <p>Comptes agents, pas le nombre d’habitants. Gratuit pour les collectivités en dessous de ce seuil.</p>
           </article>
-          <article>
+          <article class="panel paid reveal d1">
             <p class="k">Au-dessus, quelle que soit la taille</p>
             <p class="price">7&nbsp;000&nbsp;€</p>
             <p>HT par an. Le prix ne change pas avec la taille. Support, mises à jour et maintenance compris.</p>
@@ -292,64 +308,84 @@
         <p class="eyebrow">Journal</p>
         <h2>Dix rubriques.</h2>
         <p class="sub">Les articles sont rangés par sujet. Cette page ne liste pas chaque note.</p>
-        <div class="catalog home-catalog">
+        <div class="catalog">
           <a href="blog/actes/index.html">
             <p class="k">Actes</p>
-            <h3>Actes et contrôle de légalité</h3>
-            <p>Du vote à la transmission, l’intervalle du secrétariat.</p>
+            <div>
+              <h2>Actes et contrôle de légalité</h2>
+              <p>Une délibération votée, un arrêté signé sur le papier, un bordereau encore vide&nbsp;: le secrétariat vit dans cet intervalle. Le contrôle de légalité ne commence pas dans l’assistant.</p>
+            </div>
           </a>
           <a href="blog/urbanisme/index.html">
             <p class="k">Urbanisme</p>
-            <h3>Droit des sols</h3>
-            <p>Règlement, plan, dossier, avis demandés.</p>
+            <div>
+              <h2>Urbanisme et droit des sols</h2>
+              <p>Le règlement en vigueur, le plan, le dossier du pétitionnaire, les avis demandés. Un assistant qui n’a pas ces pièces ne peut pas dire si un projet est admis.</p>
+            </div>
           </a>
           <a href="blog/marches/index.html">
             <p class="k">Marchés</p>
-            <h3>Marchés publics</h3>
-            <p>Besoin, publicité, critères. Les seuils bougent.</p>
+            <div>
+              <h2>Marchés publics</h2>
+              <p>Besoin, allotissement, publicité, critères, rapport d’analyse. Les seuils bougent. Les coller dans un chat comme s’ils dispensaient d’ouvrir le code serait une erreur.</p>
+            </div>
           </a>
           <a href="blog/rh/index.html">
             <p class="k">RH</p>
-            <h3>Ressources humaines</h3>
-            <p>Délibération qui crée un régime, acte qui l’applique.</p>
+            <div>
+              <h2>Ressources humaines</h2>
+              <p>L’assistant peut rappeler la différence entre une délibération qui crée un régime et un acte qui l’applique à une personne. Il ne fixe pas un montant et ne rédige pas une sanction.</p>
+            </div>
           </a>
           <a href="blog/finances/index.html">
             <p class="k">Finances</p>
-            <h3>Finances locales</h3>
-            <p>Pas de chiffre de commune sans pièce déposée.</p>
+            <div>
+              <h2>Finances locales</h2>
+              <p>La DGF n’est pas une subvention de projet, le FCTVA n’est pas une ligne que l’on devine. Le risque est de demander un chiffre de commune qu’aucune pièce déposée ne contient.</p>
+            </div>
           </a>
           <a href="blog/modeles/index.html">
             <p class="k">Modèles</p>
-            <h3>Modèles et hébergement</h3>
-            <p>Clé de la mairie, Mistral, Claude, ChatGPT, Ollama.</p>
+            <div>
+              <h2>Modèles et hébergement</h2>
+              <p>La clé d’API est celle de la mairie. Mistral peut être retenu pour l’Europe et le contrat de la collectivité. Claude et ChatGPT sont utilisables si la DSI a conclu ce qu’il faut. Une seconde VM peut porter Ollama.</p>
+            </div>
           </a>
           <a href="blog/produit/index.html">
             <p class="k">Produit</p>
-            <h3>Base, intranet, récap</h3>
-            <p>L’accueil croise actualité, pièces et notes.</p>
+            <div>
+              <h2>Base, intranet, récap</h2>
+              <p>L’écran d’accueil croise l’actualité, les pièces de la base et les notes publiées. Une note absente ne se reconstitue pas. Le socle métier est tenu à jour par l’éditeur.</p>
+            </div>
           </a>
           <a href="blog/metiers/index.html">
             <p class="k">Services</p>
-            <h3>Journée des services</h3>
-            <p>Chaque service n’ouvre pas le même dossier.</p>
+            <div>
+              <h2>Journée des services</h2>
+              <p>Le secrétariat, les RH, l’urbanisme, les marchés, les finances, la communication, le cabinet, le CCAS, la police municipale et l’état civil n’ouvrent pas le même dossier le matin.</p>
+            </div>
           </a>
           <a href="blog/outils/index.html">
             <p class="k">Voisins</p>
-            <h3>Un outil voisin</h3>
-            <p>Ni chatbot d’accueil, ni base de démarches.</p>
+            <div>
+              <h2>Un outil voisin</h2>
+              <p>TerritoIA n’est pas un chatbot d’accueil, ni une base de démarches, ni un éditeur de fiches. Cette rubrique ne note pas les autres produits.</p>
+            </div>
           </a>
           <a href="blog/installation/index.html">
             <p class="k">DSI</p>
-            <h3>Installation</h3>
-            <p>Une machine Linux que la collectivité administre.</p>
+            <div>
+              <h2>Installation par la DSI</h2>
+              <p>Une machine Linux que la collectivité administre. Docker et Docker Compose doivent déjà être là. Ce n’est pas un robot publié sur le site de la ville.</p>
+            </div>
           </a>
         </div>
-        <p class="fine"><a href="blog/index.html">Ouvrir le journal</a> · <a href="ia-pour-mairie.html">Page IA pour mairie</a></p>
+        <p class="fine"><a href="blog/index.html">Ouvrir le journal</a></p>
       </section>
 
       <section class="section wrap">
-        <div class="contact-band">
-          <p class="eyebrow">Contact</p>
+        <div class="contact-band reveal">
+          <p class="eyebrow" style="color:#f0c8c2">Contact</p>
           <h2>Parler d’une installation.</h2>
           <p>Écrivez à <a href="mailto:contact@legalbotik.fr">contact@legalbotik.fr</a> avec le nom de la collectivité et le nombre d’agents concernés.</p>
           <a class="btn" href="mailto:contact@legalbotik.fr?subject=Installation%20TerritoIA" style="color:#fff !important;background:#b42318 !important;border-color:#b42318 !important;opacity:1 !important;-webkit-text-fill-color:#fff !important;font-size:14px !important;text-indent:0 !important">Nous écrire</a>

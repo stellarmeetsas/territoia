@@ -1,62 +1,50 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
-  if (reduce) document.documentElement.classList.add("reduce");
 
-  var root = document.querySelector("[data-product]");
-  if (root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-tab]"));
-    var panels = Array.prototype.slice.call(root.querySelectorAll("[data-panel]"));
-    var meter = root.querySelector(".meter span");
-    var index = 0;
-    var timer = 0;
+  var video = document.querySelector("video.loop");
+  if (video) {
+    video.muted = true;
+    if (reduce) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    } else {
+      var play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    }
+  }
 
-    function show(n) {
-      index = n;
-      tabs.forEach(function (tab, i) {
-        var on = i === n;
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-        tab.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach(function (panel, i) {
-        panel.hidden = i !== n;
-      });
-      if (meter) {
-        meter.style.animation = "none";
-        void meter.offsetWidth;
-        meter.style.animation = "";
+  var typed = document.querySelector("[data-type]");
+  if (typed && !reduce) {
+    var phrases = [
+      "Délai pour transmettre un acte au contrôle de légalité",
+      "Pièces d’un dossier de déclaration préalable",
+      "Note publiée sur l’intranet des agents"
+    ];
+    var pi = 0;
+    var ci = 0;
+    var dir = 1;
+    function tick() {
+      var phrase = phrases[pi];
+      ci += dir;
+      if (ci >= phrase.length) {
+        dir = -1;
+        setTimeout(tick, 1400);
+        return;
       }
+      if (ci <= 0) {
+        dir = 1;
+        pi = (pi + 1) % phrases.length;
+      }
+      typed.textContent = phrases[pi].slice(0, Math.max(ci, 0));
+      setTimeout(tick, dir < 0 ? 28 : 42);
     }
-
-    function arm() {
-      if (reduce) return;
-      clearInterval(timer);
-      timer = setInterval(function () {
-        if (root.matches(":hover") || root.contains(document.activeElement)) return;
-        show((index + 1) % tabs.length);
-      }, 5600);
-    }
-
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () {
-        show(i);
-        arm();
-      });
-    });
-    root.addEventListener("keydown", function (event) {
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      var dir = event.key === "ArrowRight" ? 1 : -1;
-      var next = (index + dir + tabs.length) % tabs.length;
-      show(next);
-      tabs[next].focus();
-      arm();
-    });
-    show(0);
-    arm();
+    typed.textContent = "";
+    tick();
   }
 
   var nodes = document.querySelectorAll(".reveal");
-  if (!reduce && "IntersectionObserver" in window && nodes.length) {
+  if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -66,10 +54,38 @@
           }
         });
       },
-      { threshold: 0.16, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
     );
     nodes.forEach(function (node) { io.observe(node); });
   } else {
     nodes.forEach(function (node) { node.classList.add("on"); });
+  }
+
+  var cards = document.querySelectorAll("[data-parallax]");
+  var wide = window.matchMedia("(min-width: 981px)");
+  if (cards.length && !reduce) {
+    var scheduled = false;
+    function place() {
+      scheduled = false;
+      cards.forEach(function (card) {
+        if (card.closest(".hero") && !wide.matches) {
+          card.style.translate = "0 0";
+          return;
+        }
+        var rect = card.getBoundingClientRect();
+        var center = rect.top + rect.height / 2 - window.innerHeight / 2;
+        var shift = Math.max(-36, Math.min(36, center * -0.06));
+        card.style.translate = "0 " + shift.toFixed(1) + "px";
+      });
+    }
+    function onScroll() {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(place);
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    place();
   }
 })();
